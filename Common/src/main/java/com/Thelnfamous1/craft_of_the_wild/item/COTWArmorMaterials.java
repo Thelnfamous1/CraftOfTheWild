@@ -31,7 +31,7 @@ public enum COTWArmorMaterials  implements StringRepresentable, ArmorMaterial{
         armorMultipliers.put(ArmorItem.Type.LEGGINGS, 3);
         armorMultipliers.put(ArmorItem.Type.CHESTPLATE, 5);
         armorMultipliers.put(ArmorItem.Type.HELMET, 2);
-    }), 9, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Ingredient.of(ItemInit.LUMINOUS_STONE.get()));
+    }), 9, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Ingredient.of(Items.LEATHER));
 
     public static final StringRepresentable.EnumCodec<ArmorMaterials> CODEC = StringRepresentable.fromEnum(ArmorMaterials::values);
     private static final EnumMap<ArmorItem.Type, Integer> HEALTH_FUNCTION_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), ($$0) -> {

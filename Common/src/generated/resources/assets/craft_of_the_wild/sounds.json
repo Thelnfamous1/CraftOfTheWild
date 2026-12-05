@@ -118,42 +118,27 @@
   },
   "kilton_agree": {
     "sounds": [
-      {
-        "name": "craft_of_the_wild:kilton_agree",
-        "volume": 2.0
-      }
+      "craft_of_the_wild:kilton_agree"
     ]
   },
   "kilton_disappointed": {
     "sounds": [
-      {
-        "name": "craft_of_the_wild:kilton_disappointed",
-        "volume": 2.0
-      }
+      "craft_of_the_wild:kilton_disappointed"
     ]
   },
   "kilton_fascinated": {
     "sounds": [
-      {
-        "name": "craft_of_the_wild:kilton_fascinated",
-        "volume": 2.0
-      }
+      "craft_of_the_wild:kilton_fascinated"
     ]
   },
   "kilton_laugh": {
     "sounds": [
-      {
-        "name": "craft_of_the_wild:kilton_laugh",
-        "volume": 2.0
-      }
+      "craft_of_the_wild:kilton_laugh"
     ]
   },
   "kilton_scream": {
     "sounds": [
-      {
-        "name": "craft_of_the_wild:kilton_scream",
-        "volume": 2.0
-      }
+      "craft_of_the_wild:kilton_scream"
     ]
   },
   "music_a_rocky_ballad": {
