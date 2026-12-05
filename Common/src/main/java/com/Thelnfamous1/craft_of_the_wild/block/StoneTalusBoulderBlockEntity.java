@@ -5,6 +5,7 @@ import com.Thelnfamous1.craft_of_the_wild.Constants;
 import com.Thelnfamous1.craft_of_the_wild.init.BlockInit;
 import com.Thelnfamous1.craft_of_the_wild.mixin.SinglePoolElementAccessor;
 import com.Thelnfamous1.craft_of_the_wild.mixin.StructureTemplateAccessor;
+import com.Thelnfamous1.craft_of_the_wild.platform.Services;
 import com.Thelnfamous1.craft_of_the_wild.util.COTWUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,7 +16,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -28,6 +31,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -156,6 +160,7 @@ public class StoneTalusBoulderBlockEntity extends BlockEntity {
                         Entity spawned = talusType.value().spawn(serverLevel, blockPos, MobSpawnType.STRUCTURE);
                         if(spawned != null){
                             COTWCommon.debug(Constants.DEBUG_STONE_TALUS_BOULDER, "Spawned {} at stone talus boulder at {}", spawned, blockPos);
+                            breakOutOfBlocks(serverLevel, blockPos, spawned);
                         }
 
                     });
@@ -167,5 +172,29 @@ public class StoneTalusBoulderBlockEntity extends BlockEntity {
             }
         }
 
+    }
+
+    /**
+     * Destroys any breakable blocks the freshly spawned entity overlaps (such as blocks a player placed around the boulder),
+     * so it doesn't start out stuck. Unbreakable blocks are left alone, and the mobGriefing rule is respected.
+     */
+    private static void breakOutOfBlocks(ServerLevel level, BlockPos boulderPos, Entity spawned) {
+        if (!Services.PLATFORM.canEntityGrief(level, spawned)) {
+            return;
+        }
+        AABB box = spawned.getBoundingBox().deflate(1.0E-7D);
+        for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX), Mth.floor(box.minY), Mth.floor(box.minZ), Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ))) {
+            if (pos.equals(boulderPos)) {
+                continue; // The boulder removes itself once spawning is done
+            }
+            BlockState state = level.getBlockState(pos);
+            if (state.isAir()
+                    || state.getDestroySpeed(level, pos) < 0.0F
+                    || state.is(BlockTags.WITHER_IMMUNE)
+                    || state.getCollisionShape(level, pos).isEmpty()) {
+                continue;
+            }
+            level.destroyBlock(pos, true, spawned);
+        }
     }
 }
