@@ -10,6 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.entity.PartEntity;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 public class COTWForgePartEntity<T extends LivingEntity & COTWMultipartEntity> extends PartEntity<T> implements COTWPartEntity{
 
     private final PartEntityController.PartInfo partInfo;
@@ -68,6 +70,21 @@ public class COTWForgePartEntity<T extends LivingEntity & COTWMultipartEntity> e
     @Override
     public boolean hurt(DamageSource pSource, float pAmount) {
         return !this.isInvulnerableTo(pSource) && this.getParent().hurt(this, pSource, pAmount);
+    }
+
+    /**
+     * Parts report their parent's UUID. Parts are never registered with the level, so their own random UUID matches nothing:
+     * a UUID taken from a part (such as the one command suggestions offer for the entity under the crosshair, which on a
+     * multipart entity is always a part) would make commands like /kill find no entity.
+     */
+    @Override
+    public UUID getUUID() {
+        return this.getParent().getUUID();
+    }
+
+    @Override
+    public String getStringUUID() {
+        return this.getParent().getStringUUID();
     }
 
     @Override
