@@ -18,6 +18,7 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
     public void registerSounds() {
         // SoundInit.SOUNDS.getEntries().forEach(this::addSound);
         this.addSound(SoundInit.STONE_TALUS_BOSS_MUSIC, 2);
+        this.addSound(SoundInit.FROST_TALUS_BOSS_MUSIC, 2);
         this.addSound(SoundInit.STONE_TALUS_DEATH, 2);
         this.addSound(SoundInit.STONE_TALUS_HEADBUTT, 2);
         this.addSound(SoundInit.STONE_TALUS_HURT, 2);
@@ -39,6 +40,7 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
         this.addSound(SoundInit.MUSIC_OF_THE_WILD);
         this.addSound(SoundInit.KASS_THEME);
         this.addSound(SoundInit.MUSIC_A_ROCKY_BALLAD, 2);
+        this.addSound(SoundInit.MUSIC_AN_ICY_ROCKY_BALLAD, 2);
 
         this.addSound(SoundInit.FROST_TALUS_HEADBUTT, 2);
         this.addSound(SoundInit.FROST_TALUS_POUND, 2);

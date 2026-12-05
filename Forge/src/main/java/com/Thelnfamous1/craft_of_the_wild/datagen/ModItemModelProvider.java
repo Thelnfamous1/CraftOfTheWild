@@ -38,6 +38,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         //         .forEach(this::simpleBlockItemModel);
         COTWSpawnEggItem.getEggs().forEach(this::spawnEgg);
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_A_ROCKY_BALLAD.get());
+        this.simpleGeneratedModel(ItemInit.MUSIC_DISC_AN_ICY_ROCKY_BALLAD.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_LOST_CITY.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_OF_THE_WILD.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_STABLES.get());

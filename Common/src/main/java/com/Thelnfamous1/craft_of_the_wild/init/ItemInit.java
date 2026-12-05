@@ -76,6 +76,8 @@ public class ItemInit {
 
     public static final RegistryObject<Item> MUSIC_DISC_A_ROCKY_BALLAD = registerMusicDisc(
             "music_disc_a_rocky_ballad", 14, SoundInit.MUSIC_A_ROCKY_BALLAD, 168, "Firel");
+    public static final RegistryObject<Item> MUSIC_DISC_AN_ICY_ROCKY_BALLAD = registerMusicDisc(
+            "music_disc_an_icy_rocky_ballad", 14, SoundInit.MUSIC_AN_ICY_ROCKY_BALLAD, 129, "Firel");
     public static final RegistryObject<Item> MUSIC_DISC_LOST_CITY = registerMusicDisc(
             "music_disc_lost_city", 14, SoundInit.MUSIC_LOST_CITY, 97, "Sophie Song");
     public static final RegistryObject<Item> MUSIC_DISC_OF_THE_WILD = registerMusicDisc(

@@ -42,6 +42,7 @@ public class ModTagProvider {
         protected void addTags(HolderLookup.Provider pProvider) {
             this.tag(net.minecraft.tags.ItemTags.MUSIC_DISCS).add(
                     ItemInit.MUSIC_DISC_A_ROCKY_BALLAD.getResourceKey(),
+                    ItemInit.MUSIC_DISC_AN_ICY_ROCKY_BALLAD.getResourceKey(),
                     ItemInit.MUSIC_DISC_LOST_CITY.getResourceKey(),
                     ItemInit.MUSIC_DISC_OF_THE_WILD.getResourceKey(),
                     ItemInit.MUSIC_DISC_STABLES.getResourceKey());

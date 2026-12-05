@@ -47,6 +47,14 @@
       }
     ]
   },
+  "frost_talus_boss_music": {
+    "sounds": [
+      {
+        "name": "craft_of_the_wild:frost_talus_boss_music",
+        "volume": 2.0
+      }
+    ]
+  },
   "frost_talus_break_rocks": {
     "sounds": [
       {
@@ -145,6 +153,14 @@
     "sounds": [
       {
         "name": "craft_of_the_wild:music_a_rocky_ballad",
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_an_icy_rocky_ballad": {
+    "sounds": [
+      {
+        "name": "craft_of_the_wild:music_an_icy_rocky_ballad",
         "volume": 2.0
       }
     ]
