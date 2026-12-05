@@ -29,7 +29,7 @@ public class COTWTags {
     public static final TagKey<Biome> HAS_STONE_TALUS_BOULDERS = createBiomeTag("has_stone_talus_boulders");
     public static final TagKey<Biome> HAS_FROST_TALUS_BOULDERS = createBiomeTag("has_frost_talus_boulders");
     public static final TagKey<Biome> HAS_IGNEO_TALUS_BOULDERS = createBiomeTag("has_igneo_talus_boulders");
-    public static final TagKey<Biome> HAS_KILTON_SHOP = createBiomeTag("has_kilton_shop");
+    public static final TagKey<Biome> HAS_FANG_AND_BONE = createBiomeTag("has_fang_and_bone");
 
     public static final TagKey<Block> STONE_TALUS_BOULDER_COMPONENT = createBlockTag("stone_talus_boulder_component");
     public static final TagKey<Block> FROST_TALUS_BOULDER_COMPONENT = createBlockTag("frost_talus_boulder_component");

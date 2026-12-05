@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "craft_of_the_wild:kilton_shop/shop",
+        "location": "craft_of_the_wild:fang_and_bone",
         "processors": {
           "processors": []
         },
