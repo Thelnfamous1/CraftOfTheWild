@@ -66,6 +66,8 @@ public class WorldGenInit {
     public static final ResourceKey<ConfiguredFeature<?,?>> HORSE_CF = ResourceKey.create(Registries.CONFIGURED_FEATURE, COTWCommon.getResourceLocation("horse"));
     public static final ResourceKey<PlacedFeature> DONKEY_PF = ResourceKey.create(Registries.PLACED_FEATURE, COTWCommon.getResourceLocation("donkey"));
     public static final ResourceKey<ConfiguredFeature<?,?>> DONKEY_CF = ResourceKey.create(Registries.CONFIGURED_FEATURE, COTWCommon.getResourceLocation("donkey"));
+    public static final ResourceKey<PlacedFeature> KILTON_PF = ResourceKey.create(Registries.PLACED_FEATURE, COTWCommon.getResourceLocation("kilton"));
+    public static final ResourceKey<ConfiguredFeature<?,?>> KILTON_CF = ResourceKey.create(Registries.CONFIGURED_FEATURE, COTWCommon.getResourceLocation("kilton"));
 
     // structure types
 
@@ -80,11 +82,13 @@ public class WorldGenInit {
     public static final ResourceKey<Structure> STONE_TALUS_BOULDER_STRUCTURE = ResourceKey.create(Registries.STRUCTURE, COTWCommon.getResourceLocation("stone_talus_boulder"));
     public static final ResourceKey<Structure> FROST_TALUS_BOULDER_STRUCTURE = ResourceKey.create(Registries.STRUCTURE, COTWCommon.getResourceLocation("frost_talus_boulder"));
     public static final ResourceKey<Structure> IGNEO_TALUS_BOULDER_STRUCTURE = ResourceKey.create(Registries.STRUCTURE, COTWCommon.getResourceLocation("igneo_talus_boulder"));
+    public static final ResourceKey<Structure> KILTON_SHOP_STRUCTURE = ResourceKey.create(Registries.STRUCTURE, COTWCommon.getResourceLocation("kilton_shop"));
 
     // structure set
     public static final ResourceKey<StructureSet> STONE_TALUS_SS = ResourceKey.create(Registries.STRUCTURE_SET, COTWCommon.getResourceLocation("stone_talus"));
     public static final ResourceKey<StructureSet> STABLES_SS = ResourceKey.create(Registries.STRUCTURE_SET, COTWCommon.getResourceLocation("stables"));
     public static final ResourceKey<StructureSet> STONE_TALUS_BOULDERS_SS = ResourceKey.create(Registries.STRUCTURE_SET, COTWCommon.getResourceLocation("stone_talus_boulders"));
+    public static final ResourceKey<StructureSet> KILTON_SHOP_SS = ResourceKey.create(Registries.STRUCTURE_SET, COTWCommon.getResourceLocation("kilton_shop"));
 
     // structure pieces
     public static final RegistrationProvider<StructurePieceType> STRUCTURE_PIECE_TYPES = RegistrationProvider.get(Registries.STRUCTURE_PIECE, Constants.MODID);
@@ -100,6 +104,8 @@ public class WorldGenInit {
     public static final ResourceKey<StructureTemplatePool> KASS_COMMON_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("kass_common"));
     public static final ResourceKey<StructureTemplatePool> HORSE_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("horse"));
     public static final ResourceKey<StructureTemplatePool> DONKEY_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("donkey"));
+    public static final ResourceKey<StructureTemplatePool> KILTON_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("kilton"));
+    public static final ResourceKey<StructureTemplatePool> KILTON_SHOP_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("kilton_shop"));
 
     public static final ResourceKey<StructureTemplatePool> STONE_TALUS_BOULDER_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("stone_talus_boulder"));
     public static final ResourceKey<StructureTemplatePool> FROST_TALUS_BOULDER_STP = ResourceKey.create(Registries.TEMPLATE_POOL, COTWCommon.getResourceLocation("frost_talus_boulder"));
@@ -114,6 +120,7 @@ public class WorldGenInit {
         context.register(KASS_PF, new PlacedFeature(cfLookup.get(KASS_CF).get(), List.of()));
         context.register(HORSE_PF, new PlacedFeature(cfLookup.get(HORSE_CF).get(), List.of()));
         context.register(DONKEY_PF, new PlacedFeature(cfLookup.get(DONKEY_CF).get(), List.of()));
+        context.register(KILTON_PF, new PlacedFeature(cfLookup.get(KILTON_CF).get(), List.of()));
     }
 
     private static void stoneTalus(BootstapContext<PlacedFeature> context, Holder.Reference<ConfiguredFeature<?, ?>> holder) {
@@ -136,6 +143,7 @@ public class WorldGenInit {
         spawnEntity(context, WorldGenInit.KASS_CF, EntityInit.KASS.get());
         spawnEntity(context, WorldGenInit.HORSE_CF, EntityType.HORSE);
         spawnEntity(context, WorldGenInit.DONKEY_CF, EntityType.DONKEY);
+        spawnEntity(context, WorldGenInit.KILTON_CF, EntityInit.KILTON.get());
     }
 
     private static void spawnEntity(BootstapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, EntityType<?> entityType) {
@@ -203,6 +211,16 @@ public class WorldGenInit {
                 ConstantHeight.of(VerticalAnchor.absolute(40)),
                 false));
 
+        // Kilton's shop. Its template has a jigsaw block that pulls from the kilton pool to spawn him
+        context.register(KILTON_SHOP_STRUCTURE, new JigsawStructure(
+                structure(biomeLookup.getOrThrow(COTWTags.HAS_KILTON_SHOP),
+                        TerrainAdjustment.BEARD_THIN),
+                templatePoolLookup.getOrThrow(KILTON_SHOP_STP),
+                2,
+                ConstantHeight.of(VerticalAnchor.absolute(0)),
+                false,
+                Heightmap.Types.WORLD_SURFACE_WG));
+
     }
     private static Structure.StructureSettings structure(HolderSet<Biome> pBiomes, Map<MobCategory, StructureSpawnOverride> pSpawnOverrides, GenerationStep.Decoration pStep, TerrainAdjustment pTerrainAdaptation) {
         return new Structure.StructureSettings(pBiomes, pSpawnOverrides, pStep, pTerrainAdaptation);
@@ -240,6 +258,12 @@ public class WorldGenInit {
                         new RandomSpreadStructurePlacement(
                                 32, 12,
                                 RandomSpreadType.LINEAR, 192837465)));
+        context.register(
+                KILTON_SHOP_SS,
+                new StructureSet(structureLookup.getOrThrow(KILTON_SHOP_STRUCTURE),
+                        new RandomSpreadStructurePlacement(
+                                48, 16,
+                                RandomSpreadType.LINEAR, 61741893)));
     }
 
     public static void templatePools(BootstapContext<StructureTemplatePool> context){
@@ -270,6 +294,13 @@ public class WorldGenInit {
         context.register(KASS_RARE_STP, singleFeaturePoolWithChance(emptyPool, pfLookup.get(KASS_PF).get(), 1, 4));
         context.register(HORSE_STP, singleFeaturePool(emptyPool, pfLookup.get(HORSE_PF).get()));
         context.register(DONKEY_STP, singleFeaturePool(emptyPool, pfLookup.get(DONKEY_PF).get()));
+        context.register(KILTON_STP, singleFeaturePool(emptyPool, pfLookup.get(KILTON_PF).get()));
+        context.register(KILTON_SHOP_STP,
+                new StructureTemplatePool(
+                        emptyPool,
+                        ImmutableList.of(
+                                Pair.of(StructurePoolElement.single(COTWCommon.getResourceLocation("kilton_shop/shop").toString()), 1)),
+                        StructureTemplatePool.Projection.RIGID));
 
         // boulders
         context.register(STONE_TALUS_BOULDER_STP,
