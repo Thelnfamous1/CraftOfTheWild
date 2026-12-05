@@ -20,7 +20,9 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -175,14 +177,20 @@ public class StoneTalusBoulderBlockEntity extends BlockEntity {
     }
 
     /**
-     * Destroys any breakable blocks the freshly spawned entity overlaps (such as blocks a player placed around the boulder),
-     * so it doesn't start out stuck. Unbreakable blocks are left alone, and the mobGriefing rule is respected.
+     * Destroys any breakable blocks the freshly spawned entity would overlap once standing (such as blocks a player placed
+     * around the boulder), so it doesn't start out stuck. Unbreakable blocks are left alone, and the mobGriefing rule is respected.
      */
     private static void breakOutOfBlocks(ServerLevel level, BlockPos boulderPos, Entity spawned) {
         if (!Services.PLATFORM.canEntityGrief(level, spawned)) {
             return;
         }
-        AABB box = spawned.getBoundingBox().deflate(1.0E-7D);
+        // Use the standing size, not the current hitbox: a Talus spawned by a boulder starts asleep with a much shorter
+        // hitbox, then stands up to full height when it wakes
+        EntityDimensions standing = spawned.getType().getDimensions();
+        if (spawned instanceof LivingEntity living) {
+            standing = standing.scale(living.getScale());
+        }
+        AABB box = standing.makeBoundingBox(spawned.position()).deflate(1.0E-7D);
         for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX), Mth.floor(box.minY), Mth.floor(box.minZ), Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ))) {
             if (pos.equals(boulderPos)) {
                 continue; // The boulder removes itself once spawning is done
