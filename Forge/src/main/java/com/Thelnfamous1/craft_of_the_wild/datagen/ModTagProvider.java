@@ -13,6 +13,7 @@ import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.data.tags.FluidTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.*;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
@@ -64,6 +65,11 @@ public class ModTagProvider {
             this.populateTag(COTWTags.MUSHROOMS, () -> Items.BROWN_MUSHROOM, () -> Items.RED_MUSHROOM);
             this.populateTag(COTWTags.REPAIRS_SPRING_LOADED_HAMMER, () -> Items.BROWN_MUSHROOM, () -> Items.RED_MUSHROOM);
             this.tag(COTWTags.REPAIRS_WOODEN_MOP).addTag(net.minecraft.tags.ItemTags.PLANKS);
+            // Knives from Farmer's Delight (and other mods using the common knife tags), if installed
+            this.tag(COTWTags.SLICES_MONSTER_CAKE)
+                    .addOptionalTag(new ResourceLocation("farmersdelight", "tools/knives"))
+                    .addOptionalTag(new ResourceLocation("forge", "tools/knives"))
+                    .addOptionalTag(new ResourceLocation("c", "tools/knives"));
         }
 
         public void populateTag(TagKey<Item> tag, Supplier<Item>... items){

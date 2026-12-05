@@ -74,6 +74,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         this.simpleGeneratedModel(ItemInit.MONSTER_EXTRACT.get());
         this.simpleGeneratedModel(ItemInit.MONSTER_STEW.get());
         this.simpleGeneratedModel(ItemInit.MONSTER_CAKE.get());
+        this.simpleGeneratedModel(ItemInit.MONSTER_CAKE_SLICE.get());
 
         this.simpleHandHeldModel(ItemInit.SPRING_LOADED_HAMMER.get());
         ItemModelBuilder woodenMopGui = simpleModel(ItemInit.WOODEN_MOP.getId().withSuffix("_gui").getPath(), mcLoc("item/generated"));

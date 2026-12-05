@@ -108,6 +108,7 @@ public class ModLangProvider extends LanguageProvider {
 
         this.add(ItemInit.MONSTER_CAKE.get().getDescriptionId() + ".infused", "Monster Cake of %s");
         this.add(ItemInit.MONSTER_STEW.get().getDescriptionId() + ".infused", "Monster Stew of %s");
+        this.add(ItemInit.MONSTER_CAKE_SLICE.get().getDescriptionId() + ".infused", "Monster Cake Slice of %s");
         for(Map.Entry<ResourceKey<Potion>, Potion> potionEntry : BuiltInRegistries.POTION.entrySet()){
             ResourceLocation location = potionEntry.getKey().location();
             if(location.getNamespace().equals("minecraft")){

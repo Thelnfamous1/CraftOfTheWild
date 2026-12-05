@@ -2,6 +2,7 @@ package com.Thelnfamous1.craft_of_the_wild.init;
 
 import com.Thelnfamous1.craft_of_the_wild.COTWCommon;
 import com.Thelnfamous1.craft_of_the_wild.Constants;
+import com.Thelnfamous1.craft_of_the_wild.block.MonsterCakeBlock;
 import com.Thelnfamous1.craft_of_the_wild.item.*;
 import com.Thelnfamous1.craft_of_the_wild.util.COTWTags;
 import com.nyfaria.craft_of_the_wild.registration.RegistrationProvider;
@@ -166,6 +167,11 @@ public class ItemInit {
 
     public static final RegistryObject<Item> MONSTER_CAKE = ITEMS.register("monster_cake", () ->
             new InfusedPotionBlockItem(BlockInit.MONSTER_CAKE.get(), getItemProperties().stacksTo(1)));
+
+    // One slice is worth one bite of a placed Monster Cake
+    public static final FoodProperties MONSTER_CAKE_SLICE_FOOD_PROPERTIES = (new FoodProperties.Builder()).nutrition(MonsterCakeBlock.CAKE_NUTRITION).saturationMod(MonsterCakeBlock.CAKE_SATURATION).fast().build();
+    public static final RegistryObject<Item> MONSTER_CAKE_SLICE = ITEMS.register("monster_cake_slice", () ->
+            new MonsterCakeSliceItem(getItemProperties().food(MONSTER_CAKE_SLICE_FOOD_PROPERTIES)));
 
     public static final RegistryObject<Item> SPRING_LOADED_HAMMER = ITEMS.register("spring_loaded_hammer", () ->
             new COTWCustomWeaponItem(getItemProperties().durability(131), COTWTags.REPAIRS_SPRING_LOADED_HAMMER, 0.0F, 1.6F, 3.0F, 4.0F));
