@@ -13,6 +13,8 @@
 - The Bokoblin Mask is now repaired with leather.
 - Kilton's voice is quieter and can be heard from 16 blocks away instead of 32.
 - The Frost Talus drops An Icy Rocky Ballad instead of A Rocky Ballad.
+- Spawn eggs are now colored to match their mob instead of all sharing one color.
+- The creative tab is organized into groups: spawn eggs, boulders, weapons, armor, horse gear, food, materials and music discs.
 
 #### Fixed
 - A Talus emerging from a boulder no longer gets stuck on blocks placed around it.
