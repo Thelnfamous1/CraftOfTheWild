@@ -75,7 +75,8 @@ def replaceProperties =
                 mod_id                     : mod_id,
                 mod_name                   : mod_name,
                 mod_version                : version,
-                mod_authors                : mod_author,
+                // Fills "${mod_authors}" in fabric.mod.json, so join with '", "' to produce one JSON string per author
+                mod_authors                : mod_author.split(',')*.trim().join('", "'),
                 mod_description            : mod_description,
                 minecraft_version_range    : minecraft_version_range,
                 forge_version_range        : forge_version_range,
