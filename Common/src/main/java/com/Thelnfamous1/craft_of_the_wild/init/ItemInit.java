@@ -20,7 +20,10 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -32,7 +35,7 @@ public class ItemInit {
                     ITEMS.getRegistry().get(COTWCommon.getResourceLocation("music_disc_of_the_wild")))))
             .displayItems(
                     (itemDisplayParameters, output) -> {
-                        ITEMS.getEntries().forEach((registryObject) -> output.accept(new ItemStack(registryObject.get())));
+                        addTabItems(output);
                         generatePresetPaintings(output, (holder) -> {
                             return holder.is(PaintingVariantTags.PLACEABLE);
                         }, PaintingVariantInit.PAINTING_VARIANTS.getEntries().stream().map(paintingVariantRegistryObject -> itemDisplayParameters.holders().lookupOrThrow(Registries.PAINTING_VARIANT).getOrThrow(paintingVariantRegistryObject.getResourceKey())));
@@ -44,6 +47,44 @@ public class ItemInit {
         return p_270004_.getHeight() * p_270004_.getWidth();
     }).thenComparing(PaintingVariant::getWidth));
 
+    /**
+     * Adds the mod's items to its creative tab in groups. Any item not listed here is added after the groups, so new items
+     * still show up until they are given a place.
+     */
+    private static void addTabItems(CreativeModeTab.Output output) {
+        List<RegistryObject<Item>> ordered = List.of(
+                // Spawn eggs
+                STONE_TALUS_SPAWN_EGG, STONE_TALUS_RARE_SPAWN_EGG, STONE_TALUS_LUMINOUS_SPAWN_EGG, FROST_TALUS_SPAWN_EGG, IGNEO_TALUS_SPAWN_EGG,
+                STONE_PEBBLIT_SPAWN_EGG, FROST_PEBBLIT_SPAWN_EGG, IGNEO_PEBBLIT_SPAWN_EGG,
+                BEEDLE_SPAWN_EGG, KASS_SPAWN_EGG, KILTON_SPAWN_EGG,
+                // Boulders
+                STONE_TALUS_BOULDER, FROST_TALUS_BOULDER, IGNEO_TALUS_BOULDER,
+                STONE_PEBBLIT_BOULDER, FROST_PEBBLIT_BOULDER, IGNEO_PEBBLIT_BOULDER,
+                // Weapons
+                SPRING_LOADED_HAMMER, WOODEN_MOP,
+                // Armor
+                HYLIAN_HELMET, HYLIAN_CHESTPLATE, HYLIAN_LEGGINGS, HYLIAN_BOOTS,
+                RADIANT_HELMET, RADIANT_CHESTPLATE, RADIANT_LEGGINGS, RADIANT_BOOTS,
+                BOKOBLIN_HELMET,
+                // Horse gear
+                TRAVELERS_SADDLE, MONSTER_HORSE_ARMOR,
+                // Food
+                MONSTER_EXTRACT, MONSTER_STEW, MONSTER_CAKE, MONSTER_CAKE_SLICE, EGG_PUDDING,
+                // Materials and trinkets
+                LUMINOUS_STONE, MON, MEDAL_OF_HONOR_TALUS,
+                // Music discs
+                MUSIC_DISC_OF_THE_WILD, MUSIC_DISC_STABLES, MUSIC_DISC_LOST_CITY, MUSIC_DISC_A_ROCKY_BALLAD, MUSIC_DISC_AN_ICY_ROCKY_BALLAD);
+        Set<Item> added = new HashSet<>();
+        ordered.forEach(entry -> {
+            output.accept(new ItemStack(entry.get()));
+            added.add(entry.get());
+        });
+        ITEMS.getEntries().stream()
+                .map(RegistryObject::get)
+                .filter(item -> !added.contains(item))
+                .forEach(item -> output.accept(new ItemStack(item)));
+    }
+
     private static void generatePresetPaintings(CreativeModeTab.Output pOutput, Predicate<Holder<PaintingVariant>> pPredicate, Stream<Holder.Reference<PaintingVariant>> referenceStream) {
         referenceStream.filter(pPredicate).sorted(PAINTING_COMPARATOR).forEach((paintingVariant) -> {
             ItemStack itemstack = new ItemStack(Items.PAINTING);
@@ -54,25 +95,25 @@ public class ItemInit {
     }
 
     public static final RegistryObject<Item> STONE_TALUS_SPAWN_EGG = ITEMS.register("stone_talus_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.STONE_TALUS, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.STONE_TALUS, 0x7F7F7F, 0x433F43, getItemProperties()));
 
     public static final RegistryObject<Item> FROST_TALUS_SPAWN_EGG = ITEMS.register("frost_talus_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.FROST_TALUS, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.FROST_TALUS, 0x85ADF8, 0xF7FEFE, getItemProperties()));
 
     public static final RegistryObject<Item> IGNEO_TALUS_SPAWN_EGG = ITEMS.register("igneo_talus_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.IGNEO_TALUS, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.IGNEO_TALUS, 0x411616, 0xF85B00, getItemProperties()));
 
     public static final RegistryObject<Item> STONE_TALUS_RARE_SPAWN_EGG = ITEMS.register("stone_talus_rare_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.STONE_TALUS_RARE, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.STONE_TALUS_RARE, 0x7F7F7F, 0xEB9D0E, getItemProperties()));
 
     public static final RegistryObject<Item> STONE_TALUS_LUMINOUS_SPAWN_EGG = ITEMS.register("stone_talus_luminous_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.STONE_TALUS_LUMINOUS, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.STONE_TALUS_LUMINOUS, 0x839C90, 0x19E484, getItemProperties()));
 
     public static final RegistryObject<Item> BEEDLE_SPAWN_EGG = ITEMS.register("beedle_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.BEEDLE, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.BEEDLE, 0xBB9C6F, 0x5E3535, getItemProperties()));
 
     public static final RegistryObject<Item> KASS_SPAWN_EGG = ITEMS.register("kass_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.KASS, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.KASS, 0x89CDCB, 0x733C56, getItemProperties()));
 
     public static final RegistryObject<Item> MUSIC_DISC_A_ROCKY_BALLAD = registerMusicDisc(
             "music_disc_a_rocky_ballad", 14, SoundInit.MUSIC_A_ROCKY_BALLAD, 168, "Firel");
@@ -113,13 +154,13 @@ public class ItemInit {
             new BokoblinArmorItem(COTWArmorMaterials.BOKOBLIN, ArmorItem.Type.HELMET, getItemProperties()));
 
     public static final RegistryObject<Item> STONE_PEBBLIT_SPAWN_EGG = ITEMS.register("stone_pebblit_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.STONE_PEBBLIT, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.STONE_PEBBLIT, 0xAAAAAA, 0x666666, getItemProperties()));
 
     public static final RegistryObject<Item> FROST_PEBBLIT_SPAWN_EGG = ITEMS.register("frost_pebblit_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.FROST_PEBBLIT, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.FROST_PEBBLIT, 0xEFFBFB, 0x85ADF8, getItemProperties()));
 
     public static final RegistryObject<Item> IGNEO_PEBBLIT_SPAWN_EGG = ITEMS.register("igneo_pebblit_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.IGNEO_PEBBLIT, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.IGNEO_PEBBLIT, 0xD65511, 0x411616, getItemProperties()));
 
     public static final RegistryObject<Item> STONE_TALUS_BOULDER = ITEMS.register("stone_talus_boulder", () ->
             new BlockItem(BlockInit.STONE_TALUS_BOULDER.get(), getItemProperties()));
@@ -140,7 +181,7 @@ public class ItemInit {
             new BlockItem(BlockInit.IGNEO_PEBBLIT_BOULDER.get(), getItemProperties()));
 
     public static final RegistryObject<Item> KILTON_SPAWN_EGG = ITEMS.register("kilton_spawn_egg", () ->
-            new COTWSpawnEggItem(EntityInit.KILTON, 14405058, 7643954, getItemProperties()));
+            new COTWSpawnEggItem(EntityInit.KILTON, 0x212743, 0x1CC095, getItemProperties()));
 
     public static final RegistryObject<Item> TRAVELERS_SADDLE = ITEMS.register("travelers_saddle", () -> new TravelersSaddleItem(getItemProperties().stacksTo(1)));
 
