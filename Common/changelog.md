@@ -1,3 +1,8 @@
+### Version 1.11.1
+
+#### Fixed
+- A Talus emerging from a boulder no longer gets stuck in blocks above it when it stands up.
+
 ### Version 1.11.0
 
 #### Added
