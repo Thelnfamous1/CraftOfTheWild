@@ -2,7 +2,7 @@
 
 #### Added
 - Fang and Bone: Kilton's shop now generates in forests, birch forests, dark forests and taiga, with Kilton behind the counter.
-- Monster Cake Slice: right-click a placed Monster Cake with a Farmer's Delight knife to cut off a slice. Slices keep the cake's potion effect.
+- Monster Cake Slice: right-click a placed Monster Cake with a Farmer's Delight knife to cut off a slice, or cut a whole Monster Cake into 4 slices on a Cutting Board (Forge). Slices keep the cake's potion effect.
 - New music disc: An Icy Rocky Ballad by Firel, dropped by the Frost Talus. Kass can play it too.
 - The Frost Talus now has its own battle theme.
 - German and Italian translations.
