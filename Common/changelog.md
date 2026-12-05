@@ -19,4 +19,5 @@
 #### Fixed
 - A Talus emerging from a boulder no longer gets stuck on blocks placed around it.
 - A Talus emerging from a boulder no longer gets stuck in blocks above it when it stands up.
+- Commands like /kill now work on a Talus when given the UUID suggested while looking at it (Forge).
 - Music and sounds that cut out early or didn't play at all, including Kass's theme, the music discs, the Stone Talus boss music, and several Talus, Pebblit, Kilton and Beedle sounds.
