@@ -18,7 +18,6 @@
 - Stables and Fang and Bone now only generate on fairly flat ground, instead of being carved into hillsides with tall stone walls around them, and no longer generate in or right next to villages.
 
 #### Fixed
-- A Talus emerging from a boulder no longer gets stuck on blocks placed around it.
-- A Talus emerging from a boulder no longer gets stuck in blocks above it when it stands up.
+- A Talus emerging from a boulder no longer gets stuck in blocks placed around or above it.
 - Commands like /kill now work on a Talus when given the UUID suggested while looking at it (Forge).
 - Music and sounds that cut out early or didn't play at all, including Kass's theme, the music discs, the Stone Talus boss music, and several Talus, Pebblit, Kilton and Beedle sounds.
