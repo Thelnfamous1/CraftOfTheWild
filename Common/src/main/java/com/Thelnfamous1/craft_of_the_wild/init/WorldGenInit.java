@@ -5,6 +5,7 @@ import com.Thelnfamous1.craft_of_the_wild.Constants;
 import com.Thelnfamous1.craft_of_the_wild.feature.BurrowPlacement;
 import com.Thelnfamous1.craft_of_the_wild.feature.CustomFeaturePoolElement;
 import com.Thelnfamous1.craft_of_the_wild.feature.SpawnEntityFeature;
+import com.Thelnfamous1.craft_of_the_wild.structure.FlatJigsawStructure;
 import com.Thelnfamous1.craft_of_the_wild.structure.StoneTalusPiece;
 import com.Thelnfamous1.craft_of_the_wild.structure.StoneTalusStructure;
 import com.Thelnfamous1.craft_of_the_wild.util.COTWTags;
@@ -15,6 +16,7 @@ import com.nyfaria.craft_of_the_wild.registration.RegistryObject;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.Pools;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -74,6 +77,8 @@ public class WorldGenInit {
     public static final RegistrationProvider<StructureType<?>> STRUCTURE_TYPES = RegistrationProvider.get(Registries.STRUCTURE_TYPE, Constants.MODID);
 
     public static final RegistryObject<StructureType<StoneTalusStructure>> STONE_TALUS_ST = STRUCTURE_TYPES.register("stone_talus", () -> () -> StoneTalusStructure.CODEC);
+
+    public static final RegistryObject<StructureType<FlatJigsawStructure>> FLAT_JIGSAW_ST = STRUCTURE_TYPES.register("flat_jigsaw", () -> () -> FlatJigsawStructure.CODEC);
 
     // structure
     public static final ResourceKey<Structure> STONE_TALUS_STRUCTURE = ResourceKey.create(Registries.STRUCTURE, COTWCommon.getResourceLocation("stone_talus"));
@@ -212,14 +217,18 @@ public class WorldGenInit {
                 false));
 
         // Kilton's Fang and Bone shop. A jigsaw block behind its counter pulls from the kilton pool to spawn him
-        context.register(FANG_AND_BONE_STRUCTURE, new JigsawStructure(
+        // It only generates on fairly flat ground, so terrain adaptation doesn't carve it into hillsides
+        context.register(FANG_AND_BONE_STRUCTURE, new FlatJigsawStructure(
                 structure(biomeLookup.getOrThrow(COTWTags.HAS_FANG_AND_BONE),
                         TerrainAdjustment.BEARD_THIN),
                 templatePoolLookup.getOrThrow(FANG_AND_BONE_STP),
+                Optional.empty(),
                 2,
                 ConstantHeight.of(VerticalAnchor.absolute(0)),
                 false,
-                Heightmap.Types.WORLD_SURFACE_WG));
+                Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
+                80,
+                6));
 
     }
     private static Structure.StructureSettings structure(HolderSet<Biome> pBiomes, Map<MobCategory, StructureSpawnOverride> pSpawnOverrides, GenerationStep.Decoration pStep, TerrainAdjustment pTerrainAdaptation) {
@@ -236,6 +245,9 @@ public class WorldGenInit {
 
     public static void structureSets(BootstapContext<StructureSet> context){
         HolderGetter<Structure> structureLookup = context.lookup(Registries.STRUCTURE);
+        // Keeps Stables and Fang and Bone from generating in or right next to villages
+        StructurePlacement.ExclusionZone awayFromVillages = new StructurePlacement.ExclusionZone(
+                context.lookup(Registries.STRUCTURE_SET).getOrThrow(BuiltinStructureSets.VILLAGES), 8);
         /*
         context.register(STONE_TALUS_SS,
                 new StructureSet(structureLookup.getOrThrow(STONE_TALUS_STRUCTURE), new RandomSpreadStructurePlacement(20, 10, RandomSpreadType.LINEAR, 14357617)));
@@ -245,9 +257,9 @@ public class WorldGenInit {
                 new StructureSet(List.of(
                         StructureSet.entry(structureLookup.getOrThrow(STABLES_STRUCTURE)),
                         StructureSet.entry(structureLookup.getOrThrow(STABLES_SNOWY_STRUCTURE))),
-                        new RandomSpreadStructurePlacement(
-                                34, 8,
-                                RandomSpreadType.LINEAR, 49016397)));
+                        new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT, 1.0F,
+                                49016397, Optional.of(awayFromVillages),
+                                34, 8, RandomSpreadType.LINEAR)));
         // boulders
         context.register(
                 STONE_TALUS_BOULDERS_SS,
@@ -261,9 +273,9 @@ public class WorldGenInit {
         context.register(
                 FANG_AND_BONE_SS,
                 new StructureSet(structureLookup.getOrThrow(FANG_AND_BONE_STRUCTURE),
-                        new RandomSpreadStructurePlacement(
-                                48, 16,
-                                RandomSpreadType.LINEAR, 61741893)));
+                        new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT, 1.0F,
+                                61741893, Optional.of(awayFromVillages),
+                                48, 16, RandomSpreadType.LINEAR)));
     }
 
     public static void templatePools(BootstapContext<StructureTemplatePool> context){
