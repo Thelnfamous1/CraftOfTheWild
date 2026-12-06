@@ -18,6 +18,7 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
     public void registerSounds() {
         // SoundInit.SOUNDS.getEntries().forEach(this::addSound);
         this.addSound(SoundInit.STONE_TALUS_BOSS_MUSIC, 2);
+        this.addSound(SoundInit.FROST_TALUS_BOSS_MUSIC, 2);
         this.addSound(SoundInit.STONE_TALUS_DEATH, 2);
         this.addSound(SoundInit.STONE_TALUS_HEADBUTT, 2);
         this.addSound(SoundInit.STONE_TALUS_HURT, 2);
@@ -39,6 +40,7 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
         this.addSound(SoundInit.MUSIC_OF_THE_WILD);
         this.addSound(SoundInit.KASS_THEME);
         this.addSound(SoundInit.MUSIC_A_ROCKY_BALLAD, 2);
+        this.addSound(SoundInit.MUSIC_AN_ICY_ROCKY_BALLAD, 2);
 
         this.addSound(SoundInit.FROST_TALUS_HEADBUTT, 2);
         this.addSound(SoundInit.FROST_TALUS_POUND, 2);
@@ -53,11 +55,11 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
         this.addSound(SoundInit.STONE_PEBBLIT_WALK, 1);
         this.addSound(SoundInit.STONE_PEBBLIT_POUND, 1);
 
-        this.addSound(SoundInit.KILTON_AGREE, 2);
-        this.addSound(SoundInit.KILTON_DISAPPOINTED, 2);
-        this.addSound(SoundInit.KILTON_FASCINATED, 2);
-        this.addSound(SoundInit.KILTON_LAUGH, 2);
-        this.addSound(SoundInit.KILTON_SCREAM, 2);
+        this.addSound(SoundInit.KILTON_AGREE);
+        this.addSound(SoundInit.KILTON_DISAPPOINTED);
+        this.addSound(SoundInit.KILTON_FASCINATED);
+        this.addSound(SoundInit.KILTON_LAUGH);
+        this.addSound(SoundInit.KILTON_SCREAM);
 
         this.addSound(SoundInit.SPRING_HAMMER_SLAM, 1);
     }

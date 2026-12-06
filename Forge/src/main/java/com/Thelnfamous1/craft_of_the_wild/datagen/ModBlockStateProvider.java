@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
-import net.minecraftforge.client.model.generators.VariantBlockStateBuilder;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -42,17 +42,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void cakeLikeBlock(RegistryObject<Block> blockRegistryObject) {
-        VariantBlockStateBuilder builder = getVariantBuilder(blockRegistryObject.get());
-
-        for (int bites = 0; bites <= MonsterCakeBlock.MAX_BITES; bites++) {
+        // Models face north; other facings rotate clockwise, matching vanilla's horizontal blocks
+        getVariantBuilder(blockRegistryObject.get()).forAllStates(state -> {
+            int bites = state.getValue(MonsterCakeBlock.BITES);
             ResourceLocation modelLoc = blockRegistryObject.getId().withPrefix("block/").withSuffix(bites == 0 ? "" : "_slice" + bites);
-
-            builder.partialState()
-                    .with(MonsterCakeBlock.BITES, bites)
-                    .modelForState()
+            return ConfiguredModel.builder()
                     .modelFile(models().getExistingFile(modelLoc))
-                    .addModel();
-        }
+                    .rotationY(((int) state.getValue(MonsterCakeBlock.FACING).toYRot() + 180) % 360)
+                    .build();
+        });
     }
 
     private void copyParent(RegistryObject<Block> blockRegistryObject, ResourceLocation parent) {

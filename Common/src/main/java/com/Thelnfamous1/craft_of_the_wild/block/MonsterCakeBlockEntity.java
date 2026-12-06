@@ -25,6 +25,10 @@ public class MonsterCakeBlockEntity extends BlockEntity {
         super(BlockInit.MONSTER_CAKE_BE.get(), blockPos, blockState);
     }
 
+    public Potion getPotion() {
+        return this.potion;
+    }
+
     public void applyPotionEffects(Level level, LivingEntity entity){
         PotionInfusionRecipe.applyPotionEffects(level, entity, this.potion);
     }

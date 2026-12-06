@@ -13,6 +13,7 @@ import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.data.tags.FluidTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.*;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
@@ -41,6 +42,7 @@ public class ModTagProvider {
         protected void addTags(HolderLookup.Provider pProvider) {
             this.tag(net.minecraft.tags.ItemTags.MUSIC_DISCS).add(
                     ItemInit.MUSIC_DISC_A_ROCKY_BALLAD.getResourceKey(),
+                    ItemInit.MUSIC_DISC_AN_ICY_ROCKY_BALLAD.getResourceKey(),
                     ItemInit.MUSIC_DISC_LOST_CITY.getResourceKey(),
                     ItemInit.MUSIC_DISC_OF_THE_WILD.getResourceKey(),
                     ItemInit.MUSIC_DISC_STABLES.getResourceKey());
@@ -64,6 +66,11 @@ public class ModTagProvider {
             this.populateTag(COTWTags.MUSHROOMS, () -> Items.BROWN_MUSHROOM, () -> Items.RED_MUSHROOM);
             this.populateTag(COTWTags.REPAIRS_SPRING_LOADED_HAMMER, () -> Items.BROWN_MUSHROOM, () -> Items.RED_MUSHROOM);
             this.tag(COTWTags.REPAIRS_WOODEN_MOP).addTag(net.minecraft.tags.ItemTags.PLANKS);
+            // Knives from Farmer's Delight (and other mods using the common knife tags), if installed
+            this.tag(COTWTags.SLICES_MONSTER_CAKE)
+                    .addOptionalTag(new ResourceLocation("farmersdelight", "tools/knives"))
+                    .addOptionalTag(new ResourceLocation("forge", "tools/knives"))
+                    .addOptionalTag(new ResourceLocation("c", "tools/knives"));
         }
 
         public void populateTag(TagKey<Item> tag, Supplier<Item>... items){
@@ -123,6 +130,7 @@ public class ModTagProvider {
             this.tag(COTWTags.SPAWNS_STONE_TALUS).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.MEADOW);
             this.tag(COTWTags.HAS_STABLES).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA, Biomes.SPARSE_JUNGLE);
             this.tag(COTWTags.HAS_STABLES_SNOWY).add(Biomes.SNOWY_PLAINS);
+            this.tag(COTWTags.HAS_FANG_AND_BONE).add(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.TAIGA);
 
 
             this.tag(COTWTags.HAS_STONE_TALUS_BOULDERS).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.MEADOW);

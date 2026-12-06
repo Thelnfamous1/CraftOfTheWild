@@ -38,6 +38,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         //         .forEach(this::simpleBlockItemModel);
         COTWSpawnEggItem.getEggs().forEach(this::spawnEgg);
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_A_ROCKY_BALLAD.get());
+        this.simpleGeneratedModel(ItemInit.MUSIC_DISC_AN_ICY_ROCKY_BALLAD.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_LOST_CITY.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_OF_THE_WILD.get());
         this.simpleGeneratedModel(ItemInit.MUSIC_DISC_STABLES.get());
@@ -74,6 +75,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         this.simpleGeneratedModel(ItemInit.MONSTER_EXTRACT.get());
         this.simpleGeneratedModel(ItemInit.MONSTER_STEW.get());
         this.simpleGeneratedModel(ItemInit.MONSTER_CAKE.get());
+        this.simpleGeneratedModel(ItemInit.MONSTER_CAKE_SLICE.get());
 
         this.simpleHandHeldModel(ItemInit.SPRING_LOADED_HAMMER.get());
         ItemModelBuilder woodenMopGui = simpleModel(ItemInit.WOODEN_MOP.getId().withSuffix("_gui").getPath(), mcLoc("item/generated"));

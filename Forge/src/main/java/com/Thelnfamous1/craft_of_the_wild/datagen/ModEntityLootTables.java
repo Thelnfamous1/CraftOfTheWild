@@ -38,7 +38,7 @@ public class ModEntityLootTables extends EntityLootSubProvider {
                 new LootEntry(Items.RAW_GOLD, UniformGenerator.between(2, 3), 1.0F),
                 new LootEntry(Items.LAPIS_LAZULI, UniformGenerator.between(1, 3), 1.0F),
                 new LootEntry(Items.DIAMOND, UniformGenerator.between(3, 6), 1.0F),
-                new LootEntry(ItemInit.MUSIC_DISC_A_ROCKY_BALLAD.get(), ConstantValue.exactly(1.0F), 0.25F)));
+                new LootEntry(ItemInit.MUSIC_DISC_AN_ICY_ROCKY_BALLAD.get(), ConstantValue.exactly(1.0F), 0.25F)));
         this.add(EntityInit.IGNEO_TALUS.get(), this.chanceToDrop(
                 new LootEntry(Items.RAW_IRON, UniformGenerator.between(2, 4), 1.0F),
                 new LootEntry(Items.RAW_GOLD, UniformGenerator.between(2, 3), 1.0F),

@@ -13,6 +13,8 @@ public class SoundInit {
 
     public static final RegistryObject<SoundEvent> STONE_TALUS_BOSS_MUSIC = registerSoundEvent("stone_talus_boss_music");
 
+    public static final RegistryObject<SoundEvent> FROST_TALUS_BOSS_MUSIC = registerSoundEvent("frost_talus_boss_music");
+
     public static final RegistryObject<SoundEvent> STONE_TALUS_DEATH = registerSoundEvent("stone_talus_death");
 
     public static final RegistryObject<SoundEvent> STONE_TALUS_HEADBUTT = registerSoundEvent("stone_talus_headbutt");
@@ -54,6 +56,8 @@ public class SoundInit {
     public static final RegistryObject<SoundEvent> KASS_THEME = registerSoundEvent("kass_theme");
 
     public static final RegistryObject<SoundEvent> MUSIC_A_ROCKY_BALLAD = registerSoundEvent("music_a_rocky_ballad");
+
+    public static final RegistryObject<SoundEvent> MUSIC_AN_ICY_ROCKY_BALLAD = registerSoundEvent("music_an_icy_rocky_ballad");
 
     public static final RegistryObject<SoundEvent> FROST_TALUS_HEADBUTT = registerSoundEvent("frost_talus_headbutt");
 

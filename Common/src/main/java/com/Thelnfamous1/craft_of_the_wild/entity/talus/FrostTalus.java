@@ -24,6 +24,8 @@ import net.minecraft.world.phys.Vec3;
 import net.tslat.smartbrainlib.util.BrainUtils;
 
 public class FrostTalus extends StoneTalus {
+    public static final CustomMusicData FROST_TALUS_BOSS_MUSIC = CustomMusicData.forMusic(SoundInit.FROST_TALUS_BOSS_MUSIC.get(), true);
+
     public FrostTalus(EntityType<? extends FrostTalus> type, Level level) {
         super(type, level);
         this.xpReward = 80;
@@ -32,7 +34,12 @@ public class FrostTalus extends StoneTalus {
     public static AttributeSupplier.Builder createAttributes(){
         return StoneTalus.createAttributes()
                 .add(Attributes.MAX_HEALTH, 550.0D)
-                .add(Attributes.ARMOR, 8.0D);
+                .add(Attributes.ARMOR, 0.0D);
+    }
+
+    @Override
+    public CustomMusicData getCustomMusic() {
+        return FROST_TALUS_BOSS_MUSIC;
     }
 
     public static <T extends FrostTalus> boolean checkFrostTalusSpawnRules(EntityType<T> entityType, ServerLevelAccessor serverLevelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {

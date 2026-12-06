@@ -33,7 +33,7 @@ public class IgneoTalus extends StoneTalus {
     public static AttributeSupplier.Builder createAttributes(){
         return StoneTalus.createAttributes()
                 .add(Attributes.MAX_HEALTH, 550.0D)
-                .add(Attributes.ARMOR, 8.0D);
+                .add(Attributes.ARMOR, 0.0D);
     }
 
     public static <T extends IgneoTalus> boolean checkIgneoTalusSpawnRules(EntityType<T> entityType, ServerLevelAccessor serverLevelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {

@@ -18,7 +18,7 @@ public class StoneTalusRare extends StoneTalus {
     public static AttributeSupplier.Builder createAttributes(){
         return StoneTalus.createAttributes()
                 .add(Attributes.MAX_HEALTH, 500.0D)
-                .add(Attributes.ARMOR, 6.0D);
+                .add(Attributes.ARMOR, 0.0D);
     }
 
     public static <T extends StoneTalusRare> boolean checkRareTalusSpawnRules(EntityType<T> entityType, ServerLevelAccessor serverLevelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {

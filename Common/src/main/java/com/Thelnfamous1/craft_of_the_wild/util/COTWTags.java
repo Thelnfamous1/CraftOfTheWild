@@ -29,6 +29,7 @@ public class COTWTags {
     public static final TagKey<Biome> HAS_STONE_TALUS_BOULDERS = createBiomeTag("has_stone_talus_boulders");
     public static final TagKey<Biome> HAS_FROST_TALUS_BOULDERS = createBiomeTag("has_frost_talus_boulders");
     public static final TagKey<Biome> HAS_IGNEO_TALUS_BOULDERS = createBiomeTag("has_igneo_talus_boulders");
+    public static final TagKey<Biome> HAS_FANG_AND_BONE = createBiomeTag("has_fang_and_bone");
 
     public static final TagKey<Block> STONE_TALUS_BOULDER_COMPONENT = createBlockTag("stone_talus_boulder_component");
     public static final TagKey<Block> FROST_TALUS_BOULDER_COMPONENT = createBlockTag("frost_talus_boulder_component");
@@ -49,6 +50,8 @@ public class COTWTags {
 
     public static final TagKey<Item> REPAIRS_SPRING_LOADED_HAMMER = createItemTag("repairs_spring_loaded_hammer");
     public static final TagKey<Item> REPAIRS_WOODEN_MOP = createItemTag("repairs_wooden_mop");
+    /** Tools that cut a slice off a placed Monster Cake, such as Farmer's Delight knives. */
+    public static final TagKey<Item> SLICES_MONSTER_CAKE = createItemTag("slices_monster_cake");
 
 
     private static TagKey<Block> createBlockTag(String path) {
