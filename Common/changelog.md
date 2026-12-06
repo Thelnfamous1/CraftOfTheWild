@@ -15,6 +15,7 @@
 - The Frost Talus drops An Icy Rocky Ballad instead of A Rocky Ballad.
 - Spawn eggs are now colored to match their mob instead of all sharing one color.
 - The creative tab is organized into groups: spawn eggs, boulders, weapons, armor, horse gear, food, materials and music discs.
+- Stables and Fang and Bone now only generate on fairly flat ground, instead of being carved into hillsides with tall stone walls around them, and no longer generate in or right next to villages.
 
 #### Fixed
 - A Talus emerging from a boulder no longer gets stuck on blocks placed around it.
