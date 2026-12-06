@@ -94,9 +94,22 @@ public class CustomMusicHandler<T extends Entity & CustomMusicPlayer> {
             this.volume = customMusic.volume();
             this.attenuation = getAttenuation(customMusic);
             this.relative = customMusic.relative();
-            this.x = musicPlayer.getX();
-            this.y = musicPlayer.getY();
-            this.z = musicPlayer.getZ();
+            if (this.relative) {
+                // A relative sound's position is an offset from the listener: keep the music's own offset (centered on the
+                // listener for boss music). The entity's world position would put the sound far off to one side, which
+                // hard-pans a mono track into one ear.
+                this.x = customMusic.x();
+                this.y = customMusic.y();
+                this.z = customMusic.z();
+            } else {
+                this.followMusicPlayer();
+            }
+        }
+
+        private void followMusicPlayer() {
+            this.x = this.musicPlayer.getX();
+            this.y = this.musicPlayer.getY();
+            this.z = this.musicPlayer.getZ();
         }
 
         private static Attenuation getAttenuation(CustomMusicPlayer.CustomMusicData customMusic) {
@@ -111,9 +124,9 @@ public class CustomMusicHandler<T extends Entity & CustomMusicPlayer> {
         @Override
         public void tick() {
             if(this.musicPlayer.isAlive()){
-                this.x = this.musicPlayer.getX();
-                this.y = this.musicPlayer.getY();
-                this.z = this.musicPlayer.getZ();
+                if (!this.relative) {
+                    this.followMusicPlayer();
+                }
             } else{
                 this.fadeOut();
             }
